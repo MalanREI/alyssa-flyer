@@ -4,7 +4,6 @@ import { useState } from 'react';
 const FORM_URL =
   'https://script.google.com/macros/s/AKfycbxxdV9HvBTgeFneUAS1pcZsBmsr40pEWRvaVP6OzLzBODh1XOCUUfXp6utSm3Lp8rxRIA/exec';
 
-// QR code points to the entry form URL (update after deploy)
 const QR_URL = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=1C1009&bgcolor=FAF6F0&data=${encodeURIComponent(
   FORM_URL
 )}`;
@@ -14,12 +13,13 @@ const QR_URL = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=1
  │  PHOTO INSTRUCTIONS                                         │
  │  1. Convert your two .heic photos to .jpg or .png           │
  │  2. Drop them in your project's /public folder              │
- │  3. Replace the URLs below with the actual filenames         │
+ │  3. Replace the paths below with the actual filenames        │
  │     e.g.  "/photo1.jpg"  and  "/photo2.jpg"                 │
+ │  4. Leave as null to show a dark placeholder                 │
  └─────────────────────────────────────────────────────────────┘
 */
-const PHOTO_1 = '/photo1.jpg'; // ← paste path like "/photo1.jpg"
-const PHOTO_2 = '/photo2.jpg'; // ← paste path like "/photo2.jpg"
+const PHOTO_1 = null; // ← change to "/photo1.jpg"
+const PHOTO_2 = null; // ← change to "/photo2.jpg"
 
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap');
@@ -47,7 +47,7 @@ const styles = `
 
   .flyer-border {
     position: absolute;
-    inset: 10px;
+    inset: 8px;
     border: 1px solid rgba(180,140,110,0.3);
     pointer-events: none;
     z-index: 10;
@@ -56,7 +56,7 @@ const styles = `
   /* ── HEADER ── */
   .flyer-header {
     background: #1C1009;
-    padding: 36px 48px 30px;
+    padding: 30px 44px 24px;
     position: relative;
     overflow: hidden;
   }
@@ -64,49 +64,37 @@ const styles = `
     content: '';
     position: absolute;
     top: -80px; right: -80px;
-    width: 280px; height: 280px;
+    width: 260px; height: 260px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(201,160,106,0.18) 0%, transparent 70%);
   }
-  .flyer-header::after {
-    content: '';
-    position: absolute;
-    bottom: -40px; left: -20px;
-    width: 160px; height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,160,106,0.10) 0%, transparent 70%);
-  }
 
-  .header-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .header-text { flex: 1; position: relative; z-index: 2; }
   .stylist-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    letter-spacing: 4.5px;
+    letter-spacing: 4px;
     text-transform: uppercase;
     color: #C9A06A;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+    position: relative; z-index: 2;
   }
   .stylist-specialty {
-    font-size: 9px;
+    font-size: 8.5px;
     letter-spacing: 2.5px;
     text-transform: uppercase;
     color: rgba(201,160,106,0.4);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    position: relative; z-index: 2;
   }
   .flyer-headline {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 54px;
+    font-size: 48px;
     font-weight: 300;
     line-height: 0.95;
     color: #FAF6F0;
     font-style: italic;
+    position: relative; z-index: 2;
   }
   .flyer-headline span {
     color: #C9A06A;
@@ -115,18 +103,18 @@ const styles = `
     display: block;
   }
   .flyer-subhead {
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: rgba(250,246,240,0.35);
-    margin-top: 14px;
+    margin-top: 10px;
+    position: relative; z-index: 2;
   }
 
   /* ── PHOTO STRIP ── */
   .photo-strip {
     display: flex;
-    height: 170px;
-    gap: 0;
+    height: 150px;
     position: relative;
     overflow: hidden;
   }
@@ -136,10 +124,10 @@ const styles = `
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(28,16,9,0.25) 0%,
-      transparent 30%,
-      transparent 70%,
-      rgba(250,246,240,0.15) 100%
+      rgba(28,16,9,0.2) 0%,
+      transparent 25%,
+      transparent 75%,
+      rgba(250,246,240,0.1) 100%
     );
     pointer-events: none;
     z-index: 2;
@@ -148,6 +136,7 @@ const styles = `
     flex: 1;
     position: relative;
     overflow: hidden;
+    background: linear-gradient(135deg, #2a1f14 0%, #1C1009 100%);
   }
   .photo-slot + .photo-slot {
     border-left: 3px solid #C9A06A;
@@ -165,35 +154,38 @@ const styles = `
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #2a1f14 0%, #1C1009 100%);
+    gap: 6px;
   }
   .photo-placeholder-icon {
-    font-size: 28px;
-    opacity: 0.3;
+    width: 32px; height: 32px;
+    border: 1.5px solid rgba(201,160,106,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(201,160,106,0.3);
+    font-size: 14px;
   }
   .photo-placeholder-text {
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: rgba(201,160,106,0.3);
+    color: rgba(201,160,106,0.25);
   }
   .photo-gold-bar {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    height: 3px;
+    height: 2px;
     background: linear-gradient(90deg, transparent, #C9A06A, transparent);
     z-index: 3;
   }
 
   /* ── BODY ── */
-  .flyer-body { padding: 24px 48px 16px; }
+  .flyer-body { padding: 20px 44px 14px; }
 
   .divider {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .divider-line {
     flex: 1; height: 1px;
@@ -201,17 +193,15 @@ const styles = `
   }
   .divider-dot { width: 4px; height: 4px; border-radius: 50%; background: #C9A06A; }
 
-  /* Prize cards side by side */
   .prize-row {
     display: flex;
-    gap: 14px;
-    margin-bottom: 18px;
+    gap: 12px;
+    margin-bottom: 16px;
   }
-
   .prize-card {
     flex: 1;
     background: #1C1009;
-    padding: 20px 22px;
+    padding: 16px 18px;
     border-radius: 2px;
     position: relative;
     overflow: hidden;
@@ -226,66 +216,63 @@ const styles = `
   .prize-card.grand::after {
     content: '✦';
     position: absolute;
-    top: 12px; right: 14px;
-    font-size: 14px;
+    top: 10px; right: 12px;
+    font-size: 13px;
     color: rgba(201,160,106,0.2);
   }
   .prize-label {
-    font-size: 8px; letter-spacing: 3.5px;
+    font-size: 7.5px; letter-spacing: 3px;
     text-transform: uppercase; color: #C9A06A;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .prize-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px; font-weight: 600;
-    color: #FAF6F0; line-height: 1.15;
-  }
-  .prize-sub {
-    font-size: 10px; color: rgba(250,246,240,0.4);
-    margin-top: 6px; letter-spacing: 0.5px; line-height: 1.5;
-  }
-
-  .everyone-label {
-    font-size: 8px; letter-spacing: 3.5px;
-    text-transform: uppercase; color: #8a7a6a; margin-bottom: 8px;
-  }
-  .everyone-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px; font-weight: 600;
     color: #FAF6F0; line-height: 1.15;
   }
-  .everyone-sub {
-    font-size: 10px; color: rgba(250,246,240,0.4);
-    margin-top: 5px; letter-spacing: 0.5px;
+  .prize-sub {
+    font-size: 9px; color: rgba(250,246,240,0.4);
+    margin-top: 5px; letter-spacing: 0.4px; line-height: 1.4;
   }
 
-  .how-to { margin-bottom: 18px; }
-  .how-to-title {
-    font-size: 8px; letter-spacing: 3.5px;
-    text-transform: uppercase; color: #8a7a6a; margin-bottom: 12px;
+  .everyone-label {
+    font-size: 7.5px; letter-spacing: 3px;
+    text-transform: uppercase; color: #8a7a6a; margin-bottom: 6px;
   }
-  .steps { display: flex; gap: 14px; }
+  .everyone-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600;
+    color: #FAF6F0; line-height: 1.15;
+  }
+  .everyone-sub {
+    font-size: 9px; color: rgba(250,246,240,0.4);
+    margin-top: 5px; letter-spacing: 0.4px;
+  }
+
+  .how-to { margin-bottom: 14px; }
+  .how-to-title {
+    font-size: 7.5px; letter-spacing: 3px;
+    text-transform: uppercase; color: #8a7a6a; margin-bottom: 10px;
+  }
+  .steps { display: flex; gap: 12px; }
   .step {
     flex: 1;
-    display: flex; align-items: flex-start; gap: 10px;
-    font-size: 12px; color: #3a2a1a; line-height: 1.45;
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 11px; color: #3a2a1a; line-height: 1.4;
   }
   .step-num {
-    width: 19px; height: 19px; border-radius: 50%;
+    width: 17px; height: 17px; border-radius: 50%;
     background: #1C1009; color: #C9A06A;
     font-size: 9px; display: flex; align-items: center;
     justify-content: center; flex-shrink: 0;
     font-family: 'Cormorant Garamond', serif; font-weight: 600;
   }
 
-  .divider-bottom {
-    margin-top: 18px;
-    margin-bottom: 0;
-  }
+  .divider-bottom { margin-top: 14px; margin-bottom: 0; }
 
   /* ── DRAWING DATE ── */
   .deadline-banner {
-    margin: 4px 48px 20px;
+    margin: 4px 44px 16px;
     background: #C9A06A;
     border-radius: 3px;
     overflow: hidden;
@@ -294,88 +281,88 @@ const styles = `
   .deadline-banner::before {
     content: '★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★';
     display: block;
-    font-size: 7px;
+    font-size: 6px;
     color: rgba(28,16,9,0.15);
     letter-spacing: 3px;
-    padding: 4px 14px 0;
+    padding: 3px 14px 0;
     overflow: hidden;
     white-space: nowrap;
   }
   .deadline-banner::after {
     content: '★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★  ★';
     display: block;
-    font-size: 7px;
+    font-size: 6px;
     color: rgba(28,16,9,0.15);
     letter-spacing: 3px;
-    padding: 0 14px 4px;
+    padding: 0 14px 3px;
     overflow: hidden;
     white-space: nowrap;
   }
   .deadline-inner {
-    padding: 8px 24px 10px;
+    padding: 6px 22px 8px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
   .deadline-left { flex: 1; }
   .deadline-enter-by {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px; font-weight: 600;
+    font-size: 18px; font-weight: 600;
     letter-spacing: 1.5px;
     color: #1C1009;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
   .deadline-value {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 26px; font-style: italic;
+    font-size: 22px; font-style: italic;
     font-weight: 600; color: #1C1009;
-    min-height: 32px; line-height: 1.1;
+    min-height: 28px; line-height: 1.1;
   }
   .deadline-value.empty {
     border-bottom: 2px solid rgba(28,16,9,0.25);
-    min-width: 180px;
+    min-width: 160px;
   }
   .deadline-right { text-align: center; flex-shrink: 0; }
   .deadline-dont-miss {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 12px; font-style: italic;
-    color: #1C1009; opacity: 0.65; line-height: 1.3;
+    font-size: 11px; font-style: italic;
+    color: #1C1009; opacity: 0.6; line-height: 1.3;
   }
-  .deadline-emoji { font-size: 22px; display: block; margin-bottom: 1px; }
+  .deadline-emoji { font-size: 18px; display: block; margin-bottom: 1px; }
 
   /* ── FOOTER ── */
   .flyer-footer {
     background: #1C1009;
-    padding: 22px 48px;
+    padding: 18px 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
   }
   .footer-left { flex: 1; }
   .footer-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px; font-style: italic;
-    font-weight: 400; color: #FAF6F0; margin-bottom: 3px;
+    font-size: 20px; font-style: italic;
+    font-weight: 400; color: #FAF6F0; margin-bottom: 2px;
   }
   .footer-location {
-    font-size: 10px; color: rgba(250,246,240,0.35);
-    letter-spacing: 0.8px; line-height: 1.6; margin-bottom: 5px;
+    font-size: 9.5px; color: rgba(250,246,240,0.35);
+    letter-spacing: 0.6px; line-height: 1.5; margin-bottom: 4px;
   }
-  .footer-ig { font-size: 11px; letter-spacing: 1.5px; color: #C9A06A; }
+  .footer-ig { font-size: 10px; letter-spacing: 1.5px; color: #C9A06A; }
 
   .qr-block {
     display: flex; flex-direction: column;
-    align-items: center; gap: 6px; flex-shrink: 0;
+    align-items: center; gap: 5px; flex-shrink: 0;
   }
   .qr-frame {
-    padding: 6px; background: #FAF6F0;
+    padding: 5px; background: #FAF6F0;
     border-radius: 3px; display: flex;
     align-items: center; justify-content: center;
   }
-  .qr-frame img { width: 96px; height: 96px; display: block; }
+  .qr-frame img { width: 86px; height: 86px; display: block; }
   .qr-label {
-    font-size: 8px; letter-spacing: 2px;
+    font-size: 7px; letter-spacing: 2px;
     text-transform: uppercase; color: rgba(201,160,106,0.5);
     text-align: center;
   }
@@ -405,24 +392,11 @@ const styles = `
       max-height: 11in !important;
       overflow: hidden !important;
     }
-    .photo-placeholder-text { color: rgba(201,160,106,0.5) !important; }
   }
 `;
 
 export default function HairGiveaway() {
   const [drawingDate, setDrawingDate] = useState('');
-
-  const renderPhoto = (src, alt) => {
-    if (src) {
-      return <img src={src} alt={alt} />;
-    }
-    return (
-      <div className="photo-placeholder">
-        <div className="photo-placeholder-icon">📷</div>
-        <div className="photo-placeholder-text">Add photo</div>
-      </div>
-    );
-  };
 
   return (
     <>
@@ -503,30 +477,40 @@ export default function HairGiveaway() {
 
             {/* Header */}
             <div className="flyer-header">
-              <div className="header-top">
-                <div className="header-text">
-                  <div className="stylist-name">Hair by Alyssa Moore</div>
-                  <div className="stylist-specialty">
-                    Blonding · Bridal · Extensions
-                  </div>
-                  <div className="flyer-headline">
-                    You could
-                    <span>Win It All.</span>
-                  </div>
-                  <div className="flyer-subhead">
-                    A complimentary appointment — on me
-                  </div>
-                </div>
+              <div className="stylist-name">Hair by Alyssa Moore</div>
+              <div className="stylist-specialty">
+                Blonding · Bridal · Extensions
+              </div>
+              <div className="flyer-headline">
+                You could
+                <span>Win It All.</span>
+              </div>
+              <div className="flyer-subhead">
+                A complimentary appointment — on me
               </div>
             </div>
 
             {/* Photo Strip */}
             <div className="photo-strip">
               <div className="photo-slot">
-                {renderPhoto(PHOTO_1, 'Hair by Alyssa Moore — before & after')}
+                {PHOTO_1 !== null ? (
+                  <img src={PHOTO_1} alt="Hair by Alyssa Moore" />
+                ) : (
+                  <div className="photo-placeholder">
+                    <div className="photo-placeholder-icon">✦</div>
+                    <div className="photo-placeholder-text">Photo 1</div>
+                  </div>
+                )}
               </div>
               <div className="photo-slot">
-                {renderPhoto(PHOTO_2, 'Hair by Alyssa Moore — styled look')}
+                {PHOTO_2 !== null ? (
+                  <img src={PHOTO_2} alt="Hair by Alyssa Moore" />
+                ) : (
+                  <div className="photo-placeholder">
+                    <div className="photo-placeholder-icon">✦</div>
+                    <div className="photo-placeholder-text">Photo 2</div>
+                  </div>
+                )}
               </div>
               <div className="photo-gold-bar" />
             </div>
@@ -539,7 +523,6 @@ export default function HairGiveaway() {
                 <div className="divider-line" />
               </div>
 
-              {/* Prize cards — side by side */}
               <div className="prize-row">
                 <div className="prize-card grand">
                   <div className="prize-label">Grand Prize</div>
@@ -633,7 +616,6 @@ export default function HairGiveaway() {
               </div>
             </div>
           </div>
-          {/* end .flyer */}
         </div>
       </div>
     </>
