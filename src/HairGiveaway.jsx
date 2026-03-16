@@ -158,7 +158,7 @@ const styles = `
   /* ── PHOTO STRIP ── */
   .photo-strip {
     display: flex;
-    height: 168px;
+    height: 280px;
     position: relative;
     overflow: hidden;
   }
